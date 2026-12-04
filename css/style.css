@@ -281,7 +281,7 @@ em { font-style: italic; }
   font-family: var(--f-display);
   font-weight: 900;
   font-stretch: 62%;
-  font-size: min(33vw, 50svh);
+  font-size: min(29vw, 50svh); /* "LIFT LAB" is about 3.15 times as wide as its font size */
   line-height: .82;
   white-space: nowrap;
   text-transform: uppercase;
