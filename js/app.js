@@ -64,42 +64,6 @@
     }
   });
 
-  /* ---------- Hero: letters as windows onto the photo ---------- */
-
-  // The faded background and the photo inside LIFT LAB are the same image, both sized and placed
-  // against the screen (not the element). On scroll the letters move over a still photo.
-  const heroEl = $('.hero');
-  const heroBg = $('.hero-bg');
-  const heroWord = $('.hero-word span');
-  const HERO_RATIO = 2401 / 3600; // width / height of the rack photo
-  let heroQueued = false;
-
-  function paintHero() {
-    heroQueued = false;
-    const heroTop = heroEl.getBoundingClientRect().top;
-    if (heroTop < -heroEl.offsetHeight) return; // scrolled past the hero
-    const vw = document.documentElement.clientWidth;
-    const vh = window.innerHeight;
-    // Same maths as background-size: cover on a screen-sized box.
-    let w = vw;
-    let h = vw / HERO_RATIO;
-    if (h < vh) { h = vh; w = vh * HERO_RATIO; }
-    const x = (vw - w) / 2;
-    const y = (vh - h) / 2;
-    heroBg.style.height = `${vh}px`;
-    heroBg.style.transform = `translate3d(0, ${-heroTop}px, 0)`;
-    const r = heroWord.getBoundingClientRect();
-    heroWord.style.backgroundSize = `${w}px ${h}px, 100% 100%`;
-    heroWord.style.backgroundPosition = `${x - r.left}px ${y - r.top}px, 0 0`;
-  }
-  const queueHero = () => {
-    if (!heroQueued) { heroQueued = true; requestAnimationFrame(paintHero); }
-  };
-  window.addEventListener('scroll', queueHero, { passive: true });
-  window.addEventListener('resize', queueHero);
-  if (document.fonts) document.fonts.ready.then(queueHero); // the text box changes size once Archivo loads
-  paintHero();
-
   /* ---------- Form ---------- */
 
   const form = $('#labForm');
@@ -303,7 +267,7 @@
     bar.querySelector('.m-c').style.flexBasis = `${(kcalC / total) * 100}%`;
     bar.querySelector('.m-f').style.flexBasis = `${(kcalF / total) * 100}%`;
     $('#macroLegend').innerHTML = [
-      ['var(--orange)', 'Protein', kcalP], ['var(--chrome)', 'Carbs', kcalC], ['var(--dim)', 'Fat', kcalF],
+      ['var(--accent)', 'Protein', kcalP], ['var(--steel)', 'Carbs', kcalC], ['var(--dim)', 'Fat', kcalF],
     ].map(([c, n, k]) => `<li><i style="background:${c}"></i>${n} ${Math.round((k / total) * 100)}%</li>`).join('');
 
     let note;

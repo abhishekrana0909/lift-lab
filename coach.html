@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Coach Desk · Lift Lab</title>
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261126a">
+  <link rel="stylesheet" href="css/style.css?v=20261203c">
   <style>
     .desk { padding-block: calc(var(--nav-h) + 32px) 80px; }
     .desk-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; margin-top: 40px; }
-    .panel { border: 1px solid var(--line); border-top: 3px solid var(--orange); background: var(--iron); padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; min-width: 0; }
+    .panel { border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--iron); padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; min-width: 0; }
     .panel h2 { margin: 0; font-family: var(--f-display); font-size: var(--fs-xl); font-weight: 800; font-stretch: 80%; text-transform: uppercase; }
     .panel p { margin: 0; color: var(--steel); font-size: var(--fs-sm); }
-    .code-out { display: grid; gap: 10px; padding: 20px; background: var(--black); border: 1px dashed var(--orange); }
-    .code-big { font-family: var(--f-mono); font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: .08em; color: var(--orange); user-select: all; overflow-wrap: anywhere; }
+    .code-out { display: grid; gap: 10px; padding: 20px; background: var(--black); border: 1px dashed var(--accent); }
+    .code-big { font-family: var(--f-mono); font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: .08em; color: var(--accent); user-select: all; overflow-wrap: anywhere; }
     .code-exp { font-family: var(--f-mono); font-size: var(--fs-sm); color: var(--chrome); }
     .msg { width: 100%; min-height: 150px; padding: 12px 14px; border: 1px solid var(--line); background: var(--black); color: var(--chrome); font-family: var(--f-body); font-size: var(--fs-sm); line-height: 1.5; resize: vertical; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -33,7 +33,7 @@
     .codes-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: var(--fs-sm); }
     .codes-table th { text-align: left; font-family: var(--f-mono); font-weight: 500; font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); }
     .codes-table td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--plate); vertical-align: top; }
-    .codes-table td.code { font-family: var(--f-mono); color: var(--orange); white-space: nowrap; user-select: all; }
+    .codes-table td.code { font-family: var(--f-mono); color: var(--accent); white-space: nowrap; user-select: all; }
     .codes-table td.num, .codes-table td.date { font-family: var(--f-mono); color: var(--steel); white-space: nowrap; }
     .pill { display: inline-block; padding: 2px 8px; font-family: var(--f-mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; }
     .pill.on { background: var(--plate-green); color: var(--black); }
@@ -153,8 +153,8 @@
   </div>
 </main>
 
-<script src="js/config.js?v=20261126a"></script>
-<script src="js/engine.js?v=20261126a"></script>
-<script src="js/coach.js?v=20261126a"></script>
+<script src="js/config.js?v=20261203c"></script>
+<script src="js/engine.js?v=20261203c"></script>
+<script src="js/coach.js?v=20261203c"></script>
 </body>
 </html>

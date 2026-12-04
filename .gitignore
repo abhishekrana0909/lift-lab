@@ -8,6 +8,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Build tools for js/barbell.js
-node_modules/
-package-lock.json
+# Design experiments, not part of the site
+design-lab/
