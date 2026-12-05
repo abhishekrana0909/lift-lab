@@ -11,6 +11,7 @@ Online coaching website: free BMI / calorie / macro calculator, and a ₹499/mon
 | `js/config.js` | **Settings**: WhatsApp number, UPI ID, price, coach PIN |
 | `js/engine.js` | Saare formulas: BMI, calories, macros, diet plan, workout plan, codes |
 | `js/app.js` | Website ke buttons aur form |
+| `js/hero.js` | Hero ka live BMI meter (slider ghumao, BMI aur calories badalte hain) |
 | `js/motion.js`, `css/motion.css` | Animations: report ka scan, unlock ka padlock |
 | `vendor/` | GSAP (animation library) aur licence notes |
 | `css/style.css` | Design |
@@ -33,17 +34,23 @@ Logo badalna ho to nayi image inhi naamon se `assets` mein daal do.
 
 QR badalna ho to nayi image `assets/upi-qr.png` naam se daal do.
 
-**Upload se pehle zaroori:** `index.html` aur `coach.html` mein CSS/JS ke link ke aage `?v=20261204a` jaisa version likha hai. Koi bhi CSS ya JS file badlo to ye version badal do (jaise `?v=20261121a`). Warna logon ke phone purani cached file chalate rahenge.
+**Upload se pehle zaroori:** `index.html` aur `coach.html` mein CSS/JS ke link ke aage `?v=20261205b` jaisa version likha hai. Koi bhi CSS ya JS file badlo to ye version badal do (jaise `?v=20261205b`). Warna logon ke phone purani cached file chalate rahenge.
 
 ## Design ke niyam
 
-- Website **pitch black** hai. Sirf kaala, safed aur grey. **Orange ya koi aur rang nahi** (`--accent` safed hai).
-- 3D barbell jaisi animation nahi.
-- **Kisi insaan ki photo nahi** lagani. Sirf gym ka saaman, khana aur numbers.
+- Background lagbhag kaala (`--bg` #09090a), accent **electric lime green** (`--lime` #c8ff2e). Orange nahi.
+- Fonts: Space Grotesk (headings), Inter (text), JetBrains Mono (chhote data labels).
+- **Kisi insaan ki photo nahi** lagani. Sirf gym ka saaman, khana, jagah aur numbers.
+- 3D barbell jaisi animation nahi. Animations halki: page khulte waqt headline, scroll par sections aana.
+
+## Calculator (The Lab)
+
+Form 5 steps mein hai: About you, Body, Activity, Food, Training. Age, height aur weight bhare bina agla step nahi khulta. Report right side par live badalti hai. Hero ka BMI meter sirf jhalak hai; uska button height aur weight neeche form mein bhar deta hai.
 
 ## Animations
 
 - **Report:** "Run my numbers" dabate hi scan line chalti hai, numbers 0 se ginti ke saath aate hain.
+- **Scroll:** sections neeche se halke se upar aate hain (`data-reveal`).
 - **Unlock:** code sahi hote hi padlock khulta hai, phir plan ke cards aate hain.
 
 Band karna ho to `js/config.js` mein `motion: false`.

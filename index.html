@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lift Lab by Dwon</title>
-  <meta name="description" content="Lift Lab by Dwon: free BMI, calorie and macro calculator, plus a personal Indian diet plan and workout plan for ₹499 a month.">
-  <meta name="theme-color" content="#000000">
+  <title>Lift Lab by DWON · Science-backed fitness, Indian nutrition, personalised training</title>
+  <meta name="description" content="Free BMI, calorie and macro calculator, then a personalised 7-day Indian diet plan and gym or home workout plan built on your own numbers. ₹499 a month.">
+  <meta name="theme-color" content="#09090a">
+  <meta property="og:title" content="Lift Lab by DWON">
+  <meta property="og:description" content="Science-backed fitness. Indian nutrition. Personalised training. Check your numbers free.">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261204a">
-  <link rel="stylesheet" href="css/motion.css?v=20261204a">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261205b">
+  <link rel="stylesheet" href="css/motion.css?v=20261205b">
 </head>
 <body>
 
@@ -21,7 +24,7 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Lift Lab by Dwon, home">
+    <a class="brand" href="#top" aria-label="Lift Lab by DWON, home">
       <img class="brand-mark" src="assets/logo-mark.webp" alt="" width="50" height="40">
       <span class="brand-word">LIFT LAB</span>
       <span class="brand-by">by DWON</span>
@@ -33,8 +36,9 @@
       <a href="#lab">The Lab</a>
       <a href="#programs">Programs</a>
       <a href="#plan">Your Plan</a>
+      <a href="#how">How it works</a>
       <a href="#tips">Tips</a>
-      <a class="nav-cta" href="#join">Join · ₹<span data-price>499</span></a>
+      <a class="nav-cta" href="#join">Get your plan <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
@@ -42,66 +46,168 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero" id="top">
-    <h1 class="hero-giant">Lift Lab</h1>
-    <p class="hero-by">by <b>DWON</b></p>
-    <div class="hero-foot">
-      <div class="hero-pitch">
-        <p class="hero-lede">Real formulas. Indian food. A diet and workout plan built on your own numbers.</p>
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="pulse" aria-hidden="true"></span>Fitness, engineered for you.</p>
+        <h1 class="hero-title" id="heroTitle">
+          <span class="ln"><span>Your body.</span></span>
+          <span class="ln"><span class="hl">Your numbers.</span></span>
+          <span class="ln"><span>Your rules.</span></span>
+        </h1>
+        <p class="hero-lede">Science-backed training and personalised Indian nutrition, built around your body, your goals and your lifestyle.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#lab">Check my numbers · free</a>
-          <a class="btn btn-ghost" href="#join">Get my plan · ₹<span data-price>499</span>/month</a>
+          <a class="btn btn-primary btn-lg" href="#lab">Build my plan <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#programs">Explore the Lab</a>
+        </div>
+        <ul class="hero-trust">
+          <li>Personalised nutrition</li>
+          <li>Science-backed calculations</li>
+          <li>Gym &amp; home workouts</li>
+          <li>Indian food compatible</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-chip chip-a" aria-hidden="true"><span>Plan</span><b>7-day Indian diet</b></div>
+        <div class="float-chip chip-b" aria-hidden="true"><span>Formula</span><b>Mifflin–St Jeor</b></div>
+        <div class="float-chip chip-c" aria-hidden="true"><span>Training</span><b>Gym · Home · 3–6 days</b></div>
+
+        <div class="meter" id="heroMeter" role="group" aria-label="Quick BMI check">
+          <div class="meter-head"><span>Live body check</span><span class="meter-dot">Live</span></div>
+          <div class="dial">
+            <svg viewBox="0 0 240 240" aria-hidden="true">
+              <g id="dialTicks"></g>
+              <path class="dial-track" d="M 47.5 192.5 A 102.5 102.5 0 1 1 192.5 192.5" pathLength="100"/>
+              <path class="dial-fill" id="dialFill" d="M 47.5 192.5 A 102.5 102.5 0 1 1 192.5 192.5" pathLength="100"/>
+            </svg>
+            <div class="dial-read">
+              <b id="hmBmi">22.2</b>
+              <span>BMI</span>
+              <em id="hmCat">Normal</em>
+            </div>
+          </div>
+          <div class="meter-sliders">
+            <label for="hmH">Height <output id="hmHo">175 cm</output></label>
+            <input id="hmH" type="range" min="140" max="210" value="175" step="1">
+            <label for="hmW">Weight <output id="hmWo">68 kg</output></label>
+            <input id="hmW" type="range" min="40" max="150" value="68" step="1">
+          </div>
+          <dl class="meter-out">
+            <div><dt>Fat-loss kcal</dt><dd><b id="hmCal">2,050</b>/day</dd></div>
+            <div><dt>Protein</dt><dd><b id="hmPro">135</b>g</dd></div>
+            <div><dt>Water</dt><dd><b id="hmWat">2.4</b>L</dd></div>
+          </dl>
+          <a class="btn btn-primary meter-go" id="hmGo" href="#lab">Get my full report · free <span class="arr" aria-hidden="true">→</span></a>
+          <p class="meter-note">Quick estimate for a 25-year-old man, moderately active. Your full report uses your own age, sex and goal.</p>
         </div>
       </div>
-      <p class="hero-price"><span>Your plan</span><b>₹<span data-price>499</span></b><span>per month</span></p>
     </div>
+  </section>
 
-    <div class="hero-marquee" aria-hidden="true"><div><span>Fat loss</span><span>✦</span><span>Muscle gain</span><span>✦</span><span>Indian diet plan</span><span>✦</span><span>Workout plan</span><span>✦</span><span>Veg · Egg · Non-veg</span><span>✦</span><span>Free BMI check</span><span>✦</span><span>Fat loss</span><span>✦</span><span>Muscle gain</span><span>✦</span><span>Indian diet plan</span><span>✦</span><span>Workout plan</span><span>✦</span><span>Veg · Egg · Non-veg</span><span>✦</span><span>Free BMI check</span><span>✦</span></div></div>
+  <!-- VALUE STRIP -->
+  <section class="value" aria-label="What you get">
+    <ul class="value-list wrap">
+      <li data-reveal>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l5 3"/></svg>
+        <div><b>Personalised calorie targets</b><span>From your BMR and activity</span></div>
+      </li>
+      <li data-reveal style="--d:.08s">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22a11 11 0 0 1-22 0z"/><path d="M11 12c0-2 2-2 2-4M17 12c0-2 2-2 2-4"/></svg>
+        <div><b>Indian meal plans</b><span>Veg, egg, non-veg or vegan</span></div>
+      </li>
+      <li data-reveal style="--d:.16s">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26l8-8 5 5 11-13"/><path d="M21 10h7v7"/></svg>
+        <div><b>Progressive workouts</b><span>Sets, reps and when to add weight</span></div>
+      </li>
+      <li data-reveal style="--d:.24s">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h4M24 16h4M8 10v12M24 10v12M11 13v6M21 13v6M11 16h10"/></svg>
+        <div><b>Gym and home options</b><span>3 to 6 days a week</span></div>
+      </li>
+    </ul>
   </section>
 
   <!-- PROGRAMS -->
-  <section class="programs section" id="programs">
+  <section class="programs section" id="programs" aria-labelledby="programsTitle">
     <div class="wrap">
-      <h2 class="h-outline">What I offer</h2>
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Programs · Three goals</p>
+        <h2 class="h-sec" id="programsTitle">Pick the goal. <em>We set the numbers.</em></h2>
+        <p class="sec-lede">Every plan starts from your maintenance calories. The goal decides which way we move them, and how hard you train.</p>
+      </header>
       <div class="program-grid">
-        <article class="program">
-          <div class="program-fig" aria-hidden="true"><b>−20%</b><span>calories</span></div>
-          <p class="program-tag">Goal · Lose fat</p>
+        <article class="program" data-reveal>
+          <div class="program-top"><span class="program-no">01</span><span class="program-tag">Lose fat</span></div>
+          <div class="program-fig">
+            <b>−20<small>%</small></b>
+            <span>calories vs. maintenance</span>
+          </div>
+          <svg class="program-chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <line class="base" x1="0" y1="30" x2="300" y2="30"/>
+            <path class="trend" d="M0 30 C 60 32, 90 52, 150 58 S 250 70, 300 74"/>
+          </svg>
           <h3>Fat Loss</h3>
-          <p>A 20% calorie deficit you can live with, and enough protein to keep your muscle while the fat comes off. Roughly half a kilo a week.</p>
+          <p>A 20% deficit you can live with, and 2 g of protein per kg to keep your muscle while the fat comes off. Around half a kilo a week.</p>
+          <dl class="program-spec"><div><dt>Protein</dt><dd>2.0 g/kg</dd></div><div><dt>Pace</dt><dd>~0.5 kg/week</dd></div></dl>
         </article>
-        <article class="program">
-          <div class="program-fig" aria-hidden="true"><b>+10%</b><span>calories</span></div>
-          <p class="program-tag">Goal · Build muscle</p>
+        <article class="program" data-reveal style="--d:.1s">
+          <div class="program-top"><span class="program-no">02</span><span class="program-tag">Build muscle</span></div>
+          <div class="program-fig">
+            <b>+10<small>%</small></b>
+            <span>calories vs. maintenance</span>
+          </div>
+          <svg class="program-chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <line class="base" x1="0" y1="60" x2="300" y2="60"/>
+            <path class="trend" d="M0 60 C 60 58, 100 44, 150 38 S 250 22, 300 16"/>
+          </svg>
           <h3>Muscle Gain</h3>
-          <p>A 10% surplus, progressive overload every week and 1.8 g of protein per kg. Slow, clean weight gain instead of a dirty bulk.</p>
+          <p>A small surplus, progressive overload every week and 1.8 g of protein per kg. Slow, clean weight gain instead of a dirty bulk.</p>
+          <dl class="program-spec"><div><dt>Protein</dt><dd>1.8 g/kg</dd></div><div><dt>Pace</dt><dd>~0.25 kg/week</dd></div></dl>
         </article>
-        <article class="program">
-          <div class="program-fig" aria-hidden="true"><b>±0%</b><span>maintenance calories</span></div>
-          <p class="program-tag">Goal · Recomp</p>
+        <article class="program" data-reveal style="--d:.2s">
+          <div class="program-top"><span class="program-no">03</span><span class="program-tag">Recomp</span></div>
+          <div class="program-fig">
+            <b>±0<small>%</small></b>
+            <span>maintenance calories</span>
+          </div>
+          <svg class="program-chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+            <line class="base" x1="0" y1="45" x2="300" y2="45"/>
+            <path class="trend" d="M0 45 C 40 38, 70 52, 110 45 S 180 38, 220 46 S 280 50, 300 45"/>
+          </svg>
           <h3>Body Recomp</h3>
-          <p>Eat at maintenance, train hard, and lose fat while you build muscle. Works best for beginners and people coming back to the gym.</p>
+          <p>Eat at maintenance, train hard, and lose fat while you build muscle. Best for beginners and people coming back to the gym.</p>
+          <dl class="program-spec"><div><dt>Protein</dt><dd>1.8 g/kg</dd></div><div><dt>Scale</dt><dd>Steady</dd></div></dl>
         </article>
       </div>
     </div>
   </section>
 
   <!-- THE LAB: CALCULATOR -->
-  <section class="lab section" id="lab">
+  <section class="lab section" id="lab" aria-labelledby="labTitle">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">The Lab · Free</p>
-        <h2 class="h-sec">Test your <em>numbers</em></h2>
-        <p class="sec-lede">Fill in your details and get your BMI, daily calories, protein, carbs and fat. The numbers update as you type. Nothing is saved: the form starts empty every time the page opens.</p>
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">The Lab · Free assessment</p>
+        <h2 class="h-sec" id="labTitle">Test your <em>numbers.</em></h2>
+        <p class="sec-lede">Five quick steps. Your report updates live on the right as you type. Nothing is saved: the form starts empty every time the page opens.</p>
       </header>
 
       <div class="lab-grid">
         <form class="lab-form" id="labForm" novalidate>
-          <fieldset>
-            <legend>You</legend>
+          <ol class="stepper" id="stepper" aria-label="Assessment steps">
+            <li><button type="button" data-go="0" aria-current="step"><i>01</i><span>About you</span></button></li>
+            <li><button type="button" data-go="1"><i>02</i><span>Body</span></button></li>
+            <li><button type="button" data-go="2"><i>03</i><span>Activity</span></button></li>
+            <li><button type="button" data-go="3"><i>04</i><span>Food</span></button></li>
+            <li><button type="button" data-go="4"><i>05</i><span>Training</span></button></li>
+          </ol>
+          <div class="step-progress" aria-hidden="true"><span id="stepBar"></span></div>
+
+          <fieldset class="fstep" data-step="0">
+            <legend><span class="fstep-no">Step 1 of 5</span>About you</legend>
             <div class="field">
               <label for="name">Name <span class="opt">optional</span></label>
-              <input id="name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="Your name">
+              <input id="name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="e.g. Rahul">
             </div>
             <div class="field">
               <span class="label" id="sexLabel">Sex</span>
@@ -110,18 +216,16 @@
                 <input type="radio" id="sex-female" name="sex" value="female"><label for="sex-female">Female</label>
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="age">Age <span class="unit">years</span></label>
-                <input id="age" name="age" type="number" inputmode="numeric" min="18" max="80" step="1" required>
-                <p class="err" id="age-err"></p>
-              </div>
-              <div class="field">
-                <label for="weight">Weight <span class="unit">kg</span></label>
-                <input id="weight" name="weight" type="number" inputmode="decimal" min="35" max="200" step="0.1" required>
-                <p class="err" id="weight-err"></p>
-              </div>
+            <div class="field">
+              <label for="age">Age <span class="unit">years</span></label>
+              <input id="age" name="age" type="number" inputmode="numeric" min="18" max="80" step="1" placeholder="18 – 80" required>
+              <p class="err" id="age-err"></p>
+              <p class="hint">Calories drop a little every decade, so age matters.</p>
             </div>
+          </fieldset>
+
+          <fieldset class="fstep" data-step="1" hidden>
+            <legend><span class="fstep-no">Step 2 of 5</span>Body measurements</legend>
             <div class="field">
               <div class="label-row">
                 <span class="label" id="heightLabel">Height</span>
@@ -131,7 +235,7 @@
                 </div>
               </div>
               <div class="height-cm" id="heightCmBox">
-                <input id="heightCm" name="heightCm" type="number" inputmode="decimal" min="130" max="220" step="0.5" aria-labelledby="heightLabel" required>
+                <input id="heightCm" name="heightCm" type="number" inputmode="decimal" min="130" max="220" step="0.5" placeholder="e.g. 172" aria-labelledby="heightLabel" required>
               </div>
               <div class="height-ft" id="heightFtBox" hidden>
                 <label class="sr-only" for="heightFt">Feet</label>
@@ -141,10 +245,16 @@
               </div>
               <p class="err" id="height-err"></p>
             </div>
+            <div class="field">
+              <label for="weight">Weight <span class="unit">kg</span></label>
+              <input id="weight" name="weight" type="number" inputmode="decimal" min="35" max="200" step="0.1" placeholder="e.g. 74.5" required>
+              <p class="err" id="weight-err"></p>
+              <p class="hint">Weigh yourself in the morning, before breakfast.</p>
+            </div>
           </fieldset>
 
-          <fieldset>
-            <legend>Your day</legend>
+          <fieldset class="fstep" data-step="2" hidden>
+            <legend><span class="fstep-no">Step 3 of 5</span>Activity &amp; goal</legend>
             <div class="field">
               <label for="activity">How active are you?</label>
               <select id="activity" name="activity"></select>
@@ -152,35 +262,24 @@
             </div>
             <div class="field">
               <span class="label" id="goalLabel">Goal</span>
-              <div class="seg seg-3" role="radiogroup" aria-labelledby="goalLabel">
-                <input type="radio" id="goal-lose" name="goal" value="lose" checked><label for="goal-lose">Lose fat</label>
-                <input type="radio" id="goal-maintain" name="goal" value="maintain"><label for="goal-maintain">Recomp</label>
-                <input type="radio" id="goal-gain" name="goal" value="gain"><label for="goal-gain">Build muscle</label>
+              <div class="seg seg-3 seg-tall" role="radiogroup" aria-labelledby="goalLabel">
+                <input type="radio" id="goal-lose" name="goal" value="lose" checked><label for="goal-lose"><b>Lose fat</b><small>−20% kcal</small></label>
+                <input type="radio" id="goal-maintain" name="goal" value="maintain"><label for="goal-maintain"><b>Recomp</b><small>Maintenance</small></label>
+                <input type="radio" id="goal-gain" name="goal" value="gain"><label for="goal-gain"><b>Build muscle</b><small>+10% kcal</small></label>
               </div>
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend>Food &amp; training <span class="opt">for your plan</span></legend>
-            <div class="field-row">
-              <div class="field">
-                <label for="diet">Food</label>
-                <select id="diet" name="diet">
-                  <option value="veg">Vegetarian</option>
-                  <option value="egg">Eggetarian</option>
-                  <option value="nonveg">Non-veg (chicken &amp; eggs)</option>
-                  <option value="vegan">Vegan</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="level">Training experience</label>
-                <select id="level" name="level">
-                  <option value="beginner">Beginner</option>
-                  <option value="intermediate">Intermediate</option>
-                  <option value="advanced">Advanced</option>
-                </select>
-                <p class="hint" id="levelHint"></p>
-              </div>
+          <fieldset class="fstep" data-step="3" hidden>
+            <legend><span class="fstep-no">Step 4 of 5</span>Nutrition preferences</legend>
+            <div class="field">
+              <label for="diet">What do you eat?</label>
+              <select id="diet" name="diet">
+                <option value="veg">Vegetarian</option>
+                <option value="egg">Eggetarian</option>
+                <option value="nonveg">Non-veg (chicken &amp; eggs)</option>
+                <option value="vegan">Vegan</option>
+              </select>
             </div>
             <div class="nonveg-box" id="nonvegBox" hidden>
               <div class="field">
@@ -203,6 +302,19 @@
               <input type="checkbox" id="whey" name="whey">
               <span>I take protein powder (whey or plant)</span>
             </label>
+          </fieldset>
+
+          <fieldset class="fstep" data-step="4" hidden>
+            <legend><span class="fstep-no">Step 5 of 5</span>Training preferences</legend>
+            <div class="field">
+              <label for="level">Training experience</label>
+              <select id="level" name="level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              <p class="hint" id="levelHint"></p>
+            </div>
             <div class="field-row">
               <div class="field">
                 <span class="label" id="placeLabel">Train at</span>
@@ -228,11 +340,15 @@
             </div>
           </fieldset>
 
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Run my numbers</button>
-            <button class="btn btn-ghost" type="button" id="resetForm">Clear details</button>
+          <div class="form-nav">
+            <button class="btn btn-ghost" type="button" id="stepBack" hidden>← Back</button>
+            <button class="btn btn-primary" type="button" id="stepNext">Next <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn-primary" type="submit" id="runBtn" hidden>Run my numbers <span class="arr" aria-hidden="true">→</span></button>
           </div>
-          <p class="fine" id="resetNote" role="status"></p>
+          <div class="form-foot">
+            <button class="link-btn" type="button" id="resetForm">Clear details</button>
+            <p class="fine" id="resetNote" role="status"></p>
+          </div>
           <p class="fine">Estimates for healthy adults aged 18–80. If you are pregnant, breastfeeding or have a medical condition, check with your doctor first.</p>
         </form>
 
@@ -246,43 +362,54 @@
           </header>
           <dl class="report-meta" id="reportMeta"></dl>
 
-          <div class="bmi-block">
-            <div class="bmi-figure">
-              <span class="bmi-num" id="bmiNum">–</span>
-              <span class="bmi-unit">kg/m² · BMI</span>
+          <div class="bmi-card">
+            <div class="bmi-block">
+              <div class="bmi-figure">
+                <span class="bmi-num" id="bmiNum">–</span>
+                <span class="bmi-unit">BMI · kg/m²</span>
+              </div>
+              <div class="bmi-cat">
+                <span class="flag" id="bmiFlag">–</span>
+                <p id="bmiWho"></p>
+              </div>
             </div>
-            <div class="bmi-cat">
-              <span class="flag" id="bmiFlag">–</span>
-              <p id="bmiWho"></p>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-bar">
+                <span class="seg-under"></span><span class="seg-normal"></span><span class="seg-over"></span><span class="seg-obese"></span>
+                <i class="gauge-pin" id="gaugePin"></i>
+              </div>
+              <div class="gauge-ticks"><span style="left:17.5%">18.5</span><span style="left:40%">23</span><span style="left:50%">25</span><span style="left:75%">30</span></div>
             </div>
-          </div>
-          <div class="gauge" aria-hidden="true">
-            <div class="gauge-bar">
-              <span class="seg-under"></span><span class="seg-normal"></span><span class="seg-over"></span><span class="seg-obese"></span>
-              <i class="gauge-pin" id="gaugePin"></i>
-            </div>
-            <div class="gauge-ticks"><span style="left:17.5%">18.5</span><span style="left:40%">23</span><span style="left:50%">25</span><span style="left:75%">30</span></div>
           </div>
 
-          <div class="table-wrap">
-            <table class="report-table">
-              <thead>
-                <tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Unit</th><th scope="col">Reference</th></tr>
-              </thead>
-              <tbody id="reportRows"></tbody>
-            </table>
-          </div>
+          <div class="kpis" id="reportKpis"></div>
 
           <div class="macro">
+            <p class="mini-h">Calorie split</p>
             <div class="macro-bar" id="macroBar" aria-hidden="true"><span class="m-p"></span><span class="m-c"></span><span class="m-f"></span></div>
             <ul class="macro-legend" id="macroLegend"></ul>
           </div>
 
           <p class="report-note" id="reportNote"></p>
 
+          <details class="breakdown">
+            <summary>Full breakdown <span aria-hidden="true">+</span></summary>
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead>
+                  <tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Unit</th><th scope="col">Reference</th></tr>
+                </thead>
+                <tbody id="reportRows"></tbody>
+              </table>
+            </div>
+          </details>
+
           <div class="report-actions">
-            <a class="btn btn-wa" id="waReport" href="#" target="_blank" rel="noopener">Send this report to Dwon on WhatsApp</a>
-            <a class="btn btn-ghost" href="#plan">See my diet &amp; workout plan</a>
+            <a class="btn btn-primary" href="#plan">See my diet &amp; workout plan <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-wa" id="waReport" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+              Send report to DWON
+            </a>
           </div>
         </article>
       </div>
@@ -290,12 +417,12 @@
   </section>
 
   <!-- YOUR PLAN -->
-  <section class="plan section" id="plan">
+  <section class="plan section" id="plan" aria-labelledby="planTitle">
     <div class="wrap">
-      <header class="sec-head sec-head-row">
+      <header class="sec-head sec-head-row" data-reveal>
         <div>
           <p class="eyebrow">Built from your report</p>
-          <h2 class="h-sec">Your <em>plan</em></h2>
+          <h2 class="h-sec" id="planTitle">Your <em>plan.</em></h2>
         </div>
         <p class="plan-status" id="planStatus"></p>
       </header>
@@ -305,27 +432,37 @@
           <div class="ghost-tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="ghost-cards"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="lock-card">
-          <svg class="padlock" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
-            <path class="shackle" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-            <rect x="12" y="28" width="40" height="28" rx="5" fill="currentColor"/>
-            <circle cx="32" cy="40" r="4" fill="#000000"/>
-            <rect x="30" y="40" width="4" height="9" rx="2" fill="#000000"/>
-          </svg>
-          <p class="eyebrow">Locked</p>
-          <h3>Your 7-day diet plan and weekly workout plan are ready</h3>
-          <p class="lock-note" id="lockNote" role="status" hidden></p>
-          <p>Every meal is portioned to your calories and macros, with Indian food you can cook at home. The workout plan is set for <b id="lockPlace">the gym</b>, <b id="lockDays">4 days</b> a week.</p>
-          <p class="lock-price"><b>₹<span data-price>499</span></b> / month</p>
-          <form class="unlock" id="unlockForm" novalidate>
-            <label for="unlockCode">Have a code from Dwon?</label>
-            <div class="unlock-row">
-              <input id="unlockCode" name="unlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your code" maxlength="22">
-              <button class="btn btn-primary" type="submit">Unlock</button>
-            </div>
-            <p class="err" id="unlockErr" role="alert"></p>
-          </form>
-          <a class="lock-link" href="#join">No code yet? Here's how to get one ↓</a>
+        <div class="lock-wrap">
+          <ul class="lock-features" aria-label="What's inside">
+            <li><b>7-day</b><span>Indian diet plan</span></li>
+            <li><b>Exact</b><span>meal portions in grams &amp; katori</span></li>
+            <li><b>Daily</b><span>calories &amp; macros matched</span></li>
+            <li><b>Gym / Home</b><span>workout plan</span></li>
+            <li><b>Sets · reps</b><span>and rest periods</span></li>
+            <li><b>Overload</b><span>rules for adding weight</span></li>
+          </ul>
+          <div class="lock-card">
+            <svg class="padlock" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+              <path class="shackle" d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              <rect x="12" y="28" width="40" height="28" rx="5" fill="currentColor"/>
+              <circle cx="32" cy="40" r="4" fill="#09090a"/>
+              <rect x="30" y="40" width="4" height="9" rx="2" fill="#09090a"/>
+            </svg>
+            <p class="eyebrow">Locked · ready for you</p>
+            <h3>Your 7-day diet plan and weekly workout plan are ready</h3>
+            <p class="lock-note" id="lockNote" role="status" hidden></p>
+            <p>Every meal is portioned to your calories and macros, with Indian food you can cook at home. The workout plan is set for <b id="lockPlace">the gym</b>, <b id="lockDays">4 days</b> a week, and updates when your weight changes.</p>
+            <p class="lock-price"><b>₹<span data-price>499</span></b> / month</p>
+            <form class="unlock" id="unlockForm" novalidate>
+              <label for="unlockCode">Have a code from DWON?</label>
+              <div class="unlock-row">
+                <input id="unlockCode" name="unlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LL-XXX-XXXX-XXXXX" maxlength="22">
+                <button class="btn btn-primary" type="submit">Unlock</button>
+              </div>
+              <p class="err" id="unlockErr" role="alert"></p>
+            </form>
+            <a class="lock-link" href="#how">No code yet? Here's how to get one ↓</a>
+          </div>
         </div>
       </div>
 
@@ -357,17 +494,55 @@
     </div>
   </section>
 
-  <!-- JOIN -->
-  <section class="join section" id="join">
+  <!-- HOW IT WORKS -->
+  <section class="how section" id="how" aria-labelledby="howTitle">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Join Lift Lab</p>
-        <h2 class="h-sec">One plan. <em>₹<span data-price>499</span></em> a month.</h2>
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 class="h-sec" id="howTitle">Four steps to <em>your plan.</em></h2>
+      </header>
+      <ol class="timeline">
+        <li data-reveal>
+          <span class="tl-no">01</span>
+          <h3>Calculate your numbers</h3>
+          <p>Fill in the free assessment above. Your plan is built from this report.</p>
+          <a class="tl-link" href="#lab">Open the Lab →</a>
+        </li>
+        <li data-reveal style="--d:.08s">
+          <span class="tl-no">02</span>
+          <h3>Pay ₹<span data-price>499</span> through UPI</h3>
+          <p>Scan the QR code or copy the UPI ID. Take a screenshot of the payment.</p>
+          <a class="tl-link" href="#join">See payment details →</a>
+        </li>
+        <li data-reveal style="--d:.16s">
+          <span class="tl-no">03</span>
+          <h3>Send it on WhatsApp</h3>
+          <p>Send the screenshot to <b class="wa-num">+91 98769 63879</b>. DWON replies with your unlock code.</p>
+        </li>
+        <li data-reveal style="--d:.24s">
+          <span class="tl-no">04</span>
+          <h3>Unlock your plan</h3>
+          <p>Enter the code in <a href="#plan">Your Plan</a>. It stays open on this phone until the date on your code.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRICING / JOIN -->
+  <section class="join section" id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">Pricing</p>
+        <h2 class="h-sec" id="joinTitle">One plan. <em>₹<span data-price>499</span></em> a month.</h2>
+        <p class="sec-lede">Less than ₹<span id="perDay">17</span> a day for a diet and training plan built on your own numbers.</p>
       </header>
 
       <div class="join-grid">
-        <article class="price-card">
-          <p class="price-name">Lift Lab Plan</p>
+        <article class="price-card" data-reveal>
+          <div class="price-top">
+            <p class="price-name">Lift Lab Personal Plan</p>
+            <span class="price-badge">Monthly</span>
+          </div>
           <p class="price"><b>₹<span data-price>499</span></b><span>/ month</span></p>
           <ul class="price-list">
             <li>7-day Indian diet plan portioned to your exact calories and macros</li>
@@ -376,108 +551,95 @@
             <li>Sets, reps, rest times and a clear rule for when to add weight</li>
             <li>Update your weight any time during the month and your plan updates with it</li>
           </ul>
-          <p class="price-fine">Pay each month to keep your plan open. Your code shows the date it runs out.</p>
           <a class="btn btn-wa btn-block" id="waPaid" href="#" target="_blank" rel="noopener">I've paid · send screenshot on WhatsApp</a>
+          <p class="price-fine">Pay each month to keep your plan open. Your code shows the date it runs out.</p>
         </article>
 
-        <article class="qr-card">
-          <img class="qr-img" src="assets/upi-qr.png" alt="UPI QR code for paying Lift Lab" width="600" height="674">
-          <div class="qr-body">
-            <p class="qr-label">Scan with any UPI app</p>
-            <div class="upi-row">
-              <code id="upiId">ranaabhi368-1@okaxis</code>
-              <button class="btn btn-small" type="button" id="copyUpi">Copy</button>
-            </div>
-            <p class="qr-note">Your UPI app will show the name <b id="payeeName">Abhi Rana</b>. That's the Lift Lab account, so go ahead and pay.</p>
+        <article class="pay-card" data-reveal style="--d:.1s">
+          <p class="pay-h">Pay with any UPI app</p>
+          <div class="qr-card">
+            <img class="qr-img" src="assets/upi-qr.png" alt="UPI QR code for paying Lift Lab" width="600" height="674" loading="lazy">
           </div>
+          <div class="upi-row">
+            <code id="upiId">ranaabhi368-1@okaxis</code>
+            <button class="btn btn-small" type="button" id="copyUpi">Copy</button>
+          </div>
+          <p class="qr-note">Your UPI app will show the name <b id="payeeName">Abhi Rana</b>. That's the Lift Lab account, so go ahead and pay.</p>
+          <ol class="pay-steps">
+            <li>Scan or copy the UPI ID</li>
+            <li>Pay ₹<span data-price>499</span> and take a screenshot</li>
+            <li>Send it on WhatsApp to get your code</li>
+          </ol>
         </article>
       </div>
-
-      <ol class="steps">
-        <li class="step">
-          <figure class="step-photo"><img src="https://images.unsplash.com/photo-1668838289210-e7665d947145?auto=format&fit=crop&w=700&h=700&q=70" alt="Meal-prep boxes with grilled food and vegetables" width="700" height="700" loading="lazy"></figure>
-          <div class="step-text">
-            <span class="step-no">01</span>
-            <h3>Check your numbers</h3>
-            <p>Fill in the free calculator above. Your plan is built from this report.</p>
-          </div>
-        </li>
-        <li class="step">
-          <figure class="step-photo"><img src="https://images.unsplash.com/photo-1722925541321-f52d45b29c17?auto=format&fit=crop&w=700&h=700&q=70" alt="Barbells resting on a rack in a dark gym" width="700" height="700" loading="lazy"></figure>
-          <div class="step-text">
-            <span class="step-no">02</span>
-            <h3>Pay ₹<span data-price>499</span> by UPI</h3>
-            <p>Scan the QR code or copy the UPI ID. Take a screenshot of the payment.</p>
-          </div>
-        </li>
-        <li class="step">
-          <figure class="step-photo"><img src="https://images.unsplash.com/photo-1672344048213-76b6e77304bd?auto=format&fit=crop&w=700&h=700&q=70" alt="A loaded dumbbell on a dark floor" width="700" height="700" loading="lazy"></figure>
-          <div class="step-text">
-            <span class="step-no">03</span>
-            <h3>Send it on WhatsApp</h3>
-            <p>Send the screenshot to <b class="wa-num">+91 98769 63879</b>. Dwon replies with your unlock code.</p>
-          </div>
-        </li>
-        <li class="step">
-          <figure class="step-photo"><img src="https://images.unsplash.com/photo-1734630341082-0fec0e10126c?auto=format&fit=crop&w=700&h=700&q=70" alt="A row of dumbbells on a rack in a dark gym" width="700" height="700" loading="lazy"></figure>
-          <div class="step-text">
-            <span class="step-no">04</span>
-            <h3>Unlock your plan</h3>
-            <p>Enter the code in <a href="#plan">Your Plan</a>. It stays open on this phone until the date on your code.</p>
-          </div>
-        </li>
-      </ol>
     </div>
   </section>
 
   <!-- TIPS -->
-  <section class="tips section" id="tips">
+  <section class="tips section" id="tips" aria-labelledby="tipsTitle">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">From the lab</p>
-        <h2 class="h-sec">Three things that <em>actually</em> matter</h2>
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">From the Lab</p>
+        <h2 class="h-sec" id="tipsTitle">Four things that <em>actually</em> matter.</h2>
       </header>
       <div class="tip-grid">
-        <article class="tip">
-          <figure><img src="https://images.unsplash.com/photo-1668838289210-e7665d947145?auto=format&fit=crop&w=800&h=560&q=70" alt="Meal-prep boxes with grilled meat and asparagus" width="800" height="560" loading="lazy"><figcaption class="tip-tag">Nutrition</figcaption></figure>
+        <article class="tip" data-reveal>
+          <figure><img src="https://images.unsplash.com/photo-1668838289210-e7665d947145?auto=format&fit=crop&w=720&h=540&q=70" alt="Meal-prep boxes with grilled food and vegetables" width="720" height="540" loading="lazy"><figcaption class="tip-tag">Nutrition</figcaption></figure>
           <h3>Hit your protein first</h3>
-          <p>Build every meal around a protein: dal with paneer, eggs, chicken, soya or curd. Most Indian diets fall short here, and protein is what protects your muscle in a deficit.</p>
+          <p>Build every meal around a protein: dal with paneer, eggs, chicken, soya or curd. Most Indian diets fall short here.</p>
         </article>
-        <article class="tip">
-          <figure><img src="https://images.unsplash.com/photo-1672344048213-76b6e77304bd?auto=format&fit=crop&w=800&h=560&q=70" alt="A dumbbell in black and white" width="800" height="560" loading="lazy"><figcaption class="tip-tag">Training</figcaption></figure>
+        <article class="tip" data-reveal style="--d:.08s">
+          <figure><img src="https://images.unsplash.com/photo-1672344048213-76b6e77304bd?auto=format&fit=crop&w=720&h=540&q=70" alt="A loaded dumbbell on a dark floor" width="720" height="540" loading="lazy"><figcaption class="tip-tag">Progressive overload</figcaption></figure>
           <h3>Add a rep or add a kilo</h3>
-          <p>Write down every set. Next session, beat it by one rep or a little weight. That small push, week after week, is what builds muscle.</p>
+          <p>Write down every set. Next session, beat it by one rep or a little weight. That small push builds muscle.</p>
         </article>
-        <article class="tip">
-          <figure><img src="https://images.unsplash.com/photo-1734630341082-0fec0e10126c?auto=format&fit=crop&w=800&h=560&q=70" alt="A row of dumbbells on a rack in a dark gym" width="800" height="560" loading="lazy"><figcaption class="tip-tag">Daily habit</figcaption></figure>
+        <article class="tip" data-reveal style="--d:.16s">
+          <figure><img src="https://images.unsplash.com/photo-1588958203108-2897e28c256e?auto=format&fit=crop&w=720&h=540&q=70" alt="An empty staircase with a metal railing" width="720" height="540" loading="lazy"><figcaption class="tip-tag">Daily activity</figcaption></figure>
           <h3>Steps beat extra cardio</h3>
-          <p>8,000–10,000 steps a day burns more over a week than most cardio sessions, and it doesn't make you hungry. Walk after meals and take the stairs.</p>
+          <p>8,000–10,000 steps a day burns more over a week than most cardio sessions, and it doesn't make you hungry.</p>
+        </article>
+        <article class="tip" data-reveal style="--d:.24s">
+          <figure><img src="https://images.unsplash.com/photo-1552858725-2758b5fb1286?auto=format&fit=crop&w=720&h=540&q=70" alt="A dark bedroom lit by a small bedside lamp" width="720" height="540" loading="lazy"><figcaption class="tip-tag">Recovery</figcaption></figure>
+          <h3>Sleep is where you grow</h3>
+          <p>Aim for 7–9 hours. Muscle is built while you recover, and poor sleep makes hunger and cravings harder to control.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta" aria-labelledby="ctaTitle">
-    <div class="cta-inner wrap">
-      <h2 class="cta-title" id="ctaTitle">Stop guessing.<br><em>Start lifting.</em></h2>
-      <a class="btn btn-ghost-light" href="#lab">Run my numbers</a>
+  <!-- BRAND STORY -->
+  <section class="story section" id="story" aria-labelledby="storyTitle">
+    <div class="wrap story-grid">
+      <div class="story-quote" data-reveal>
+        <p class="eyebrow">The philosophy · DWON</p>
+        <h2 class="story-title" id="storyTitle">Every plan starts with <em>your own numbers.</em></h2>
+        <p class="story-sub">Your height, your weight, your lifestyle and your goals. We measure, we test and we adjust.</p>
+        <ol class="story-pillars">
+          <li><b>Measure</b><span>BMR, activity and a goal-based calorie target.</span></li>
+          <li><b>Test</b><span>Follow the plan for 2–3 weeks and track your weight.</span></li>
+          <li><b>Adjust</b><span>Update your weight; the plan moves with you.</span></li>
+        </ol>
+      </div>
+      <div class="story-letter" data-reveal style="--d:.1s">
+        <img class="letter-logo" src="assets/logo.webp" alt="Lift Lab, Gym &amp; Performance, by DWON logo" width="476" height="566" loading="lazy">
+        <div class="letter-body">
+          <p>Thank you for trusting Lift Lab with your training.</p>
+          <p>Every plan here starts from your own numbers. That's why it's called a lab.</p>
+          <p>The plan is only half the work. The other half is you: eating your protein, showing up for your sessions, sleeping on time.</p>
+          <p>Give it twelve honest weeks and send me your progress. I want to see it.</p>
+        </div>
+        <p class="signature">— DWON</p>
+      </div>
     </div>
   </section>
 
-  <!-- LETTER -->
-  <section class="letter" id="letter" aria-labelledby="letterTitle">
-    <div class="letter-inner wrap">
-      <img class="letter-logo" src="assets/logo.webp" alt="Lift Lab, Gym &amp; Performance, by Dwon logo" width="476" height="566" loading="lazy">
-      <p class="eyebrow eyebrow-bars"><span aria-hidden="true"></span>A note from Dwon<span aria-hidden="true"></span></p>
-      <h2 class="letter-title" id="letterTitle">Thank you</h2>
-      <div class="letter-body">
-        <p>Thank you for trusting Lift Lab with your training.</p>
-        <p>Every plan here starts from your own numbers: your height, your weight, your day. That's why it's called a lab. We measure, we test, and we adjust.</p>
-        <p>The plan is only half the work. The other half is you: eating your protein, showing up for your sessions, sleeping on time. Give it twelve honest weeks and send me your progress. I want to see it.</p>
-        <p>Let's lift.</p>
-      </div>
-      <p class="signature">— DWON</p>
+  <!-- FINAL CTA -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="cta-inner wrap" data-reveal>
+      <h2 class="cta-title" id="ctaTitle">Stop guessing.<br><em>Start lifting.</em></h2>
+      <p class="cta-sub">Your next chapter starts with understanding your numbers.</p>
+      <a class="btn btn-primary btn-lg" href="#lab">Build my plan <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -485,31 +647,38 @@
 
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div>
-      <img class="footer-mark" src="assets/logo-mark.webp" alt="" width="101" height="80" loading="lazy">
-      <p class="footer-word">LIFT LAB <span>by DWON</span></p>
-      <p class="footer-blurb">Online diet and training plans built on your own numbers.</p>
-    </div>
-    <div>
-      <p class="footer-h">WhatsApp</p>
-      <p class="wa-num footer-num">+91 98769 63879</p>
-      <a class="footer-link" id="waFooter" href="#" target="_blank" rel="noopener">Message Dwon →</a>
+    <div class="footer-brand">
+      <p class="footer-word"><img class="footer-mark" src="assets/logo-mark.webp" alt="" width="101" height="80" loading="lazy">LIFT LAB <span>by DWON</span></p>
+      <p class="footer-blurb">Science-backed fitness. Indian nutrition. Personalised training, built on your own numbers.</p>
     </div>
     <nav aria-label="Footer">
-      <p class="footer-h">Pages</p>
+      <p class="footer-h">Explore</p>
       <a class="footer-link" href="#lab">The Lab</a>
+      <a class="footer-link" href="#programs">Programs</a>
       <a class="footer-link" href="#plan">Your Plan</a>
-      <a class="footer-link" href="#join">Join</a>
+      <a class="footer-link" href="#how">How it works</a>
+      <a class="footer-link" href="#tips">Tips</a>
     </nav>
-    <p class="footer-fine">The calculator uses standard formulas (Mifflin–St Jeor for calories, WHO and Asian cut-offs for BMI). Results are estimates, not medical advice. Track your weight for 2–3 weeks and adjust. Photos from Unsplash.</p>
-    <p class="footer-fine">© <span id="year">2026</span> Lift Lab by Dwon</p>
+    <div>
+      <p class="footer-h">Contact</p>
+      <p class="wa-num footer-num">+91 98769 63879</p>
+      <a class="footer-link" id="waFooter" href="#" target="_blank" rel="noopener">Message DWON on WhatsApp →</a>
+    </div>
+    <div>
+      <p class="footer-h">Pricing</p>
+      <p class="footer-price">₹<span data-price>499</span><small> / month</small></p>
+      <a class="footer-link" href="#join">Get your plan →</a>
+    </div>
+    <p class="footer-fine">The calculator uses standard formulas (Mifflin–St Jeor for calories, WHO and Asian cut-offs for BMI). Results are estimates, not medical advice. If you have a medical condition, are pregnant or breastfeeding, check with your doctor first. Photos from Unsplash.</p>
+    <p class="footer-fine footer-copy">© <span id="year">2026</span> Lift Lab by DWON</p>
   </div>
 </footer>
 
-<script src="js/config.js?v=20261204a"></script>
+<script src="js/config.js?v=20261205b"></script>
 <script src="vendor/gsap.min.js?v=3.15.1"></script>
-<script src="js/engine.js?v=20261204a"></script>
-<script src="js/motion.js?v=20261204a"></script>
-<script src="js/app.js?v=20261204a"></script>
+<script src="js/engine.js?v=20261205b"></script>
+<script src="js/hero.js?v=20261205b"></script>
+<script src="js/motion.js?v=20261205b"></script>
+<script src="js/app.js?v=20261205b"></script>
 </body>
 </html>

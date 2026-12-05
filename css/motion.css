@@ -13,7 +13,7 @@
   top: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  box-shadow: 0 0 18px 4px rgba(255, 255, 255, .55);
+  box-shadow: 0 0 18px 4px rgba(200, 255, 46, .45);
   opacity: 0;
   pointer-events: none;
   z-index: 2;

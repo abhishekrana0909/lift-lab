@@ -142,9 +142,9 @@
     };
     gs.timeline({ onComplete: reset })
       .to(shackle, { y: -7, rotation: -28, svgOrigin: '44 28', duration: 0.35, ease: 'back.out(2)' })
-      .to('.padlock', { color: '#ffffff', scale: 1.15, duration: 0.25, ease: 'power2.out' }, '<')
-      .fromTo(card, { boxShadow: '0 0 0 0 rgba(255,255,255,0)' },
-        { boxShadow: '0 0 60px 6px rgba(255,255,255,.35)', duration: 0.3, yoyo: true, repeat: 1 }, '<0.1')
+      .to('.padlock', { color: '#c8ff2e', scale: 1.15, duration: 0.25, ease: 'power2.out' }, '<')
+      .fromTo(card, { boxShadow: '0 0 0 0 rgba(200,255,46,0)' },
+        { boxShadow: '0 0 60px 6px rgba(200,255,46,.3)', duration: 0.3, yoyo: true, repeat: 1 }, '<0.1')
       .to(card, { autoAlpha: 0, y: -16, scale: 0.97, duration: 0.35, ease: 'power2.in' }, '+=0.1');
   }
 
@@ -176,6 +176,40 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Page: sections rise in once as they scroll into view                */
+  /* ------------------------------------------------------------------ */
+
+  function initReveal() {
+    if (reduce.matches || !('IntersectionObserver' in window)) return;
+    const items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach((el) => io.observe(el));
+  }
+
+  // The green light behind the hero meter leans toward the pointer.
+  function initHeroLight() {
+    const hero = document.querySelector('.hero');
+    const glow = document.querySelector('.hero-glow');
+    if (!hero || !glow || reduce.matches || !window.matchMedia('(pointer: fine)').matches) return;
+    let raf = 0;
+    hero.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 40;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * 30;
+        glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
 
   window.LLMotion = {
     report: animateReport,
@@ -186,4 +220,6 @@
   };
 
   initReport();
+  initReveal();
+  initHeroLight();
 })();

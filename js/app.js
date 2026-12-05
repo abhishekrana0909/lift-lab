@@ -40,6 +40,7 @@
   $('#upiId').textContent = CFG.upiId;
   $('#payeeName').textContent = CFG.payeeName;
   $('#year').textContent = new Date().getFullYear();
+  if ($('#perDay')) $('#perDay').textContent = Math.ceil(CFG.price / 30);
   $('#waFooter').href = waLink('Hi Dwon, I have a question about Lift Lab.');
 
   /* ---------- Nav ---------- */
@@ -202,6 +203,90 @@
     }
   }
 
+  /* ---------- Steps: the form is shown one part at a time ---------- */
+
+  const steps = $$('.fstep', form);
+  const stepBtns = $$('#stepper button');
+  const STEP_FIELDS = [['age'], ['height', 'weight'], [], [], []];
+  let stepAt = 0;
+
+  function goStep(n, { focus = true } = {}) {
+    stepAt = Math.max(0, Math.min(steps.length - 1, n));
+    steps.forEach((s, i) => { s.hidden = i !== stepAt; });
+    stepBtns.forEach((b, i) => {
+      if (i === stepAt) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('is-done', i < stepAt);
+    });
+    $('#stepBar').style.width = `${((stepAt + 1) / steps.length) * 100}%`;
+    const last = stepAt === steps.length - 1;
+    $('#stepBack').hidden = stepAt === 0;
+    $('#stepNext').hidden = last;
+    $('#runBtn').hidden = !last;
+    if (focus) {
+      const first = steps[stepAt].querySelector('input:not([type="radio"]):not([type="checkbox"]), select');
+      if (first && window.matchMedia('(min-width: 901px)').matches) first.focus({ preventScroll: true });
+    }
+  }
+
+  // Errors for the fields on one step only, so a later step's empty box doesn't block the first.
+  function stepErrors(n) {
+    const keys = STEP_FIELDS[n];
+    if (!keys.length) return {};
+    const v = readForm();
+    const all = L.validate({
+      sex: v.sex,
+      age: v.age === '' ? NaN : Number(v.age),
+      height: heightCmOf(v),
+      weight: v.weight === '' ? NaN : Number(v.weight),
+      activity: v.activity,
+      goal: v.goal,
+    });
+    const out = {};
+    for (const k of keys) if (all[k]) out[k] = all[k];
+    return out;
+  }
+
+  function showStepErrors(n) {
+    const errs = stepErrors(n);
+    const map = { age: '#age', weight: '#weight', height: getRadio('hunit') === 'ft' ? '#heightFt' : '#heightCm' };
+    for (const k of STEP_FIELDS[n]) {
+      $(`#${k}-err`).textContent = errs[k] || '';
+      if (errs[k]) $(map[k]).setAttribute('aria-invalid', 'true'); else $(map[k]).removeAttribute('aria-invalid');
+    }
+    return Object.keys(errs).length === 0;
+  }
+
+  function firstBadStep() {
+    for (let i = 0; i < steps.length; i += 1) if (Object.keys(stepErrors(i)).length) return i;
+    return -1;
+  }
+
+  $('#stepNext').addEventListener('click', () => {
+    if (!showStepErrors(stepAt)) {
+      const bad = steps[stepAt].querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+    goStep(stepAt + 1);
+  });
+  $('#stepBack').addEventListener('click', () => goStep(stepAt - 1));
+  stepBtns.forEach((b) => b.addEventListener('click', () => {
+    const to = Number(b.dataset.go);
+    // Going forward needs the steps in between to be filled in.
+    for (let i = stepAt; i < to; i += 1) {
+      if (!showStepErrors(i)) { goStep(i); return; }
+    }
+    goStep(to);
+  }));
+  // Enter in a text box moves to the next step instead of submitting half a form.
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('input:not([type="checkbox"]):not([type="radio"])') && stepAt < steps.length - 1) {
+      e.preventDefault();
+      $('#stepNext').click();
+    }
+  });
+  window.LLSteps = { go: goStep };
+
   /* ---------- Report ---------- */
 
   let current = null; // { values, input, report }
@@ -266,9 +351,25 @@
     bar.querySelector('.m-p').style.flexBasis = `${(kcalP / total) * 100}%`;
     bar.querySelector('.m-c').style.flexBasis = `${(kcalC / total) * 100}%`;
     bar.querySelector('.m-f').style.flexBasis = `${(kcalF / total) * 100}%`;
+    const share = (k) => Math.round((k / total) * 100);
     $('#macroLegend').innerHTML = [
-      ['var(--accent)', 'Protein', kcalP], ['var(--steel)', 'Carbs', kcalC], ['var(--dim)', 'Fat', kcalF],
-    ].map(([c, n, k]) => `<li><i style="background:${c}"></i>${n} ${Math.round((k / total) * 100)}%</li>`).join('');
+      ['var(--lime)', 'Protein', kcalP], ['var(--chrome)', 'Carbs', kcalC], ['var(--dim)', 'Fat', kcalF],
+    ].map(([c, n, k]) => `<li><i style="background:${c}"></i>${n} ${share(k)}%</li>`).join('');
+
+    // The four numbers people act on, as cards above the full table.
+    const goalShort = { lose: 'Fat loss target', maintain: 'Recomp target', gain: 'Muscle gain target' }[input.goal];
+    $('#reportKpis').innerHTML = [
+      ['kcal', 'Daily calories', fmt(r.target), 'kcal', goalShort, 100],
+      ['p', 'Protein', fmt(r.protein), 'g', `${share(kcalP)}% of calories`, share(kcalP)],
+      ['c', 'Carbs', fmt(r.carbs), 'g', `${share(kcalC)}% of calories`, share(kcalC)],
+      ['f', 'Fat', fmt(r.fat), 'g', `${share(kcalF)}% of calories`, share(kcalF)],
+    ].map(([k, label, v, unit, sub, pct]) => `
+      <div class="kpi kpi-${k}">
+        <span class="kpi-label">${label}</span>
+        <span class="kpi-val"><b>${v}</b>${unit}</span>
+        <span class="kpi-sub">${esc(sub)}</span>
+        <i class="kpi-bar" aria-hidden="true"><i style="width:${pct}%"></i></i>
+      </div>`).join('');
 
     let note;
     const wk = Math.abs(r.weeklyChange);
@@ -599,6 +700,8 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     isExample = false;
+    const bad = firstBadStep();
+    if (bad !== -1) { goStep(bad); showStepErrors(bad); return; }
     if (run()) {
       if (M.report) M.report();
       if (window.matchMedia('(max-width: 1080px)').matches) {
@@ -640,6 +743,7 @@
     renderReport(compute(EXAMPLE, { quiet: true }));
     current = null;
     renderPlan();
+    goStep(0, { focus: false });
   }
 
   $('#resetForm').addEventListener('click', () => {
